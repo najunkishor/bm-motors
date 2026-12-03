@@ -12,7 +12,8 @@
   --line-light: rgba(244, 239, 230, 0.14);
   --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
   --sans: Outfit, "Segoe UI", sans-serif;
-  --header: 4.6rem;
+  --header-bar: 4.6rem;
+  --header: 7.35rem;
   --wrap: 1180px;
 }
 
@@ -166,12 +167,70 @@ a {
   backdrop-filter: blur(16px);
 }
 
+.location-bar {
+  border-bottom: 1px solid var(--line-light);
+  background: #0c0b09;
+}
+
+.location-bar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1.15rem;
+  width: min(var(--wrap), calc(100% - 2.5rem));
+  min-height: 2.75rem;
+  margin-inline: auto;
+  padding: 0.35rem 0;
+}
+
+.location-label {
+  margin: 0;
+  color: var(--amber);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.location-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  color: var(--cream);
+  font-size: 0.84rem;
+  text-decoration: none;
+}
+
+.location-chip strong {
+  font-family: var(--display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.location-chip span:last-child {
+  color: var(--cream-dim);
+}
+
+.location-chip:hover strong {
+  color: var(--amber);
+}
+
+.location-pin {
+  width: 0.45rem;
+  height: 0.45rem;
+  align-self: center;
+  background: var(--amber);
+}
+
 .header-bar {
   display: flex;
   align-items: center;
   gap: 1rem;
   width: min(var(--wrap), calc(100% - 2.5rem));
-  min-height: var(--header);
+  min-height: var(--header-bar);
   margin-inline: auto;
 }
 
@@ -675,6 +734,48 @@ a {
   margin-top: 1.6rem;
 }
 
+.branch-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+  margin-top: 2rem;
+}
+
+.branch-list li {
+  padding: 1rem 1rem 1.1rem;
+  border: 1px solid rgba(244, 239, 230, 0.16);
+}
+
+.branch-list h3 {
+  font-family: var(--display);
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.branch-list p {
+  margin-top: 0.4rem;
+  color: var(--cream-dim);
+  font-size: 0.95rem;
+}
+
+.branch-list a {
+  display: inline-flex;
+  margin-top: 0.75rem;
+  color: var(--amber);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.branch-list a:hover {
+  color: var(--amber-hot);
+}
+
 .contact-photo {
   margin: 0;
 }
@@ -779,6 +880,18 @@ a {
 
   .logo-text small {
     display: none;
+  }
+
+  :root {
+    --header: 8.8rem;
+  }
+
+  .location-label {
+    display: none;
+  }
+
+  .branch-list {
+    grid-template-columns: 1fr;
   }
 
   .service-list {
